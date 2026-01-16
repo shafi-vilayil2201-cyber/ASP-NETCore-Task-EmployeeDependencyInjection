@@ -1,0 +1,34 @@
+GET http://localhost:5266/api/Employee
+
+###
+
+POST http://localhost:5266/api/Employee
+Content-Type: application/json
+
+{
+    "name":"shabeer",
+    "department":"IT"
+}
+
+###
+
+PUT http://localhost:5266/api/Employee/4
+Content-Type: application/json
+
+{
+    "name": "Suhail ek",
+    "department": "Accountant"
+}
+
+###
+PUT http://localhost:5266/api/Employee/1
+Content-Type: application/json
+
+{
+    "name":"rashid vk",
+    "department":"CMA"
+}
+
+###
+
+DELETE http://localhost:5266/api/Employee/2
