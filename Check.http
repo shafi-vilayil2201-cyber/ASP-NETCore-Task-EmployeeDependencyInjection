@@ -1,8 +1,8 @@
-GET http://localhost:5266/api/Employee
+GET http://localhost:5266/api/Employe
 
 ###
 
-POST http://localhost:5266/api/Employee
+POST http://localhost:5266/api/Employe
 Content-Type: application/json
 
 {
@@ -12,7 +12,7 @@ Content-Type: application/json
 
 ###
 
-PUT http://localhost:5266/api/Employee/4
+PUT http://localhost:5266/api/Employe/4
 Content-Type: application/json
 
 {
@@ -21,7 +21,7 @@ Content-Type: application/json
 }
 
 ###
-PUT http://localhost:5266/api/Employee/1
+PUT http://localhost:5266/api/Employe/1
 Content-Type: application/json
 
 {
@@ -31,4 +31,4 @@ Content-Type: application/json
 
 ###
 
-DELETE http://localhost:5266/api/Employee/2
+DELETE http://localhost:5266/api/Employe/2

@@ -1,22 +1,24 @@
 using Microsoft.AspNetCore.Mvc;
 using practiceForDlt.Models;
+using practiceForDlt.Services;
 
 namespace practiceForDlt.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class EmployeeController : ControllerBase
+    public class EmployeController : ControllerBase
     {
-        private static List<Employee> employees = new List<Employee>
+        private readonly IEmployeService _service;
+
+        public EmployeController (IEmployeService service)
         {
-            new Employee {Id=1 ,Name ="shafi" , Department = "It"},
-            new Employee {Id=2 ,Name ="Majid" , Department = "Accounts"}
-        };
+            _service = service;
+        }
 
         [HttpGet]
         public IActionResult GetAll()
         {
-            return Ok(employees);
+            return Ok(_service.GetAll());
         }
 
         [HttpPost]
@@ -26,45 +28,50 @@ namespace practiceForDlt.Controllers
             {
                 return BadRequest("Employee data is required");
             }
+            var result = _service.Add(employee);
+            return Ok(result);
+           
+            // employee.Id = employees.Count + 1;
+            // employees.Add(employee);
 
-            employee.Id = employees.Count + 1;
-            employees.Add(employee);
-
-            return Ok(employee);
-            
+            // return Ok(employee);
         }
+
         [HttpPut("{id}")]
-        public IActionResult Update(int id,[FromBody] Employee updateEmployee)
+        public IActionResult Update(int id,[FromBody] Employee employee)
         {
-            if(updateEmployee == null)
-            {
-                return BadRequest("Employee data is required");
-            }
-            var existingEmployee = employees.FirstOrDefault(e=> e.Id == id);
+            var updated = _service.Update(id,employee);
+            if(updated == null )
+            return NotFound("Employee not found");
 
-            if(existingEmployee == null)
-            {
-                return NotFound("Employe not Found");
-            }
-            existingEmployee.Name = updateEmployee.Name;
-            existingEmployee.Department = updateEmployee.Department;
+            return Ok(updated);
+            // if(updateEmployee == null)
+            // {
+            //     return BadRequest("Employee data is required");
+            // }
+            // var existingEmployee = employees.FirstOrDefault(e=> e.Id == id);
 
-            return Ok(existingEmployee);  
+            // if(existingEmployee == null)
+            // {
+            //     return NotFound("Employe not Found");
+            // }
+            // existingEmployee.Name = updateEmployee.Name;
+            // existingEmployee.Department = updateEmployee.Department;
+
+            // return Ok(existingEmployee);  
         }
 
         [HttpDelete("{id}")]
         public IActionResult Delete(int id)
         {
-            var employee = employees.FirstOrDefault(e => e.Id == id);
+            var deleted = _service.Delete(id);
 
-            if(employee == null)
+            if(!deleted)
             {
                 return NotFound("employee not found ");
             }
-            employees.Remove(employee);
-            return Ok(employees);
+            // employees.Remove(employee);
+            return Ok("employee deleted successfully");
         }
-
-
     }
 }
